@@ -166,8 +166,9 @@
                                                 <td>{{ patient.severity }}</td>
                                                 <td>{{ patient.arrival_time.strftime('%H:%M:%S') }}</td>
                                                 <td>
-                                                    {% set waiting_time = (moment().timestamp - patient.arrival_time.timestamp()) / 60 %}
-                                                    {{ "%.0f"|format(waiting_time) }} min
+                                                    <span class="waiting-time" data-arrival="{{ patient.arrival_time.timestamp() }}">
+                                                        Calculating...
+                                                    </span>
                                                 </td>
                                             </tr>
                                         {% endfor %}
@@ -189,6 +190,24 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // Function to calculate and update waiting times
+        function updateWaitingTimes() {
+            const waitingTimeElements = document.querySelectorAll('.waiting-time');
+            const now = Date.now() / 1000; // Current timestamp in seconds
+            
+            waitingTimeElements.forEach(element => {
+                const arrivalTime = parseFloat(element.dataset.arrival);
+                const waitingMinutes = Math.floor((now - arrivalTime) / 60);
+                element.textContent = waitingMinutes + ' min';
+            });
+        }
+        
+        // Update waiting times immediately on page load
+        updateWaitingTimes();
+        
+        // Update waiting times every minute
+        setInterval(updateWaitingTimes, 60000);
+        
         // Auto-refresh page every 30 seconds to show updated waiting times
         setInterval(function() {
             // Only refresh if no form is being filled
