@@ -135,6 +135,7 @@
                                 <table class="table table-striped">
                                     <thead>
                                         <tr>
+                                            <th>Queue Position</th>
                                             <th>Priority</th>
                                             <th>Name</th>
                                             <th>Age</th>
@@ -145,8 +146,13 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {% for patient in patients|sort(attribute='severity')|sort(attribute='arrival_time') %}
+                                        {% for patient in patients %}
                                             <tr class="{% if patient.severity == 1 %}table-danger{% elif patient.severity == 2 %}table-warning{% endif %}">
+                                                <td>
+                                                    <span class="badge {% if loop.index == 1 %}bg-success{% else %}bg-info{% endif %}">
+                                                        {% if loop.index == 1 %}NEXT{% else %}{{ loop.index }}{% endif %}
+                                                    </span>
+                                                </td>
                                                 <td>
                                                     {% if patient.severity == 1 %}
                                                         <span class="badge bg-danger">CRITICAL</span>

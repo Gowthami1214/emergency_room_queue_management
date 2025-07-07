@@ -44,8 +44,9 @@ class EmergencyRoom:
         return highest_priority
 
     def get_waiting_list(self):
-        """Get list of patients currently waiting"""
-        return self.queue
+        """Get list of patients currently waiting, sorted by priority"""
+        # Sort by severity first (lower number = higher priority), then by arrival time
+        return sorted(self.queue, key=lambda patient: (patient.severity, patient.arrival_time))
 
     def get_treated_history(self):
         """Get list of all treated patients"""
